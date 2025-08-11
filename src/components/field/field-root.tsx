@@ -1,4 +1,5 @@
 import { component$, createContextId, Signal, Slot, useContextProvider, useSignal } from "@qwik.dev/core";
+import { SSRPause } from "../ssr-pause";
 
 type FieldContext = {
   isDescription: Signal<boolean>;
@@ -19,9 +20,13 @@ export const FieldRoot = component$(() => {
 
   useContextProvider(fieldContextId, context);
   
+  console.log("Field Root: Rendering during", typeof window === "undefined" ? "SSR" : "CSR");
+  
   return (
-    <div>
-      <Slot />
-    </div>
+    <SSRPause debugMode={true}>
+      <div>
+        <Slot />
+      </div>
+    </SSRPause>
   );
 });
